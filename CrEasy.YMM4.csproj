@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk" TreatAsLocalProperty="YMM4DirPath">
+  <PropertyGroup>
+    <!-- Match the .NET version of the installed YMM4 -->
+    <YMM4DirPath>$([MSBuild]::EnsureTrailingSlash('$(YMM4DirPath)'))</YMM4DirPath>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework Condition="Exists('$(YMM4DirPath)YukkuriMovieMaker.runtimeconfig.json') And $([System.IO.File]::ReadAllText('$(YMM4DirPath)YukkuriMovieMaker.runtimeconfig.json').Contains('net11.0'))">net11.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="YukkuriMovieMaker.Plugin;YukkuriMovieMaker.Controls;SharpGen.Runtime;SharpGen.Runtime.COM;Vortice.Direct2D1;Vortice.DirectX;Vortice.DXGI;Vortice.Mathematics">
+      <HintPath>$(YMM4DirPath)%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CopyToYmm" AfterTargets="Build" Condition="'$(OS)' == 'Windows_NT'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(YMM4DirPath)user\plugin\$(ProjectName)\" />
+  </Target>
+</Project>
