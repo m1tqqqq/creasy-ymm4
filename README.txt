@@ -28,4 +28,4 @@ Credits
 -------
 - Original AviUtl script: CzEasy / CrEasy by suti7yk5032 (https://github.com/suti7yk5032/CzEasy)
 - Background blur base: AeroGlass風@hksy by 白水
-- YMM4 port: m1tqqqq (and a help from Claude Opus 5.6)
+- YMM4 port: m1tqqqq (and a help from Claude Sonnet 5.6)
